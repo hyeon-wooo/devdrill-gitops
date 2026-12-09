@@ -38,7 +38,7 @@ spec:
       containers:
         - name: allthat-api
           # 태그는 allthat-admin-api 레포의 GitHub Actions 가 바꿔 커밋한다. 커밋 SHA 기반 불변 태그다.
-          image: 463470966956.dkr.ecr.ap-northeast-2.amazonaws.com/selectme-allthat-admin-api:dev-18038bd
+          image: 463470966956.dkr.ecr.ap-northeast-2.amazonaws.com/selectme-allthat-admin-api:dev-d092e7f
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
