@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: allthat-api-cm
+  namespace: selectme-dev
+  labels:
+    app: allthat
+    tier: api
+    env: dev
+data:
+  NODE_ENV: "development"
+  PORT: "3000"
+  TZ: "Asia/Seoul"
+  DB_HOST: "allthat-mysql"
+  DB_PORT: "3306"
+  DB_NAME: "allthat"
+  DB_USER: "allthat"
+  SELECTME_API_URL: "http://selectme-api:3000"
+  SCHEDULE_ENABLED: "true"

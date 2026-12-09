@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: allthat-api
+  namespace: selectme-dev
+  labels:
+    app: allthat
+    tier: api
+    env: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: allthat
+      tier: api
+      env: dev
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: allthat
+        tier: api
+        env: dev
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        dedicated: system
+      tolerations:
+        - key: "dedicated"
+          operator: "Equal"
+          value: "system"
+      imagePullSecrets:
+        - name: ecr-auth
+      containers:
+        - name: allthat-api
+          # 태그는 allthat-admin-api 레포의 GitHub Actions 가 바꿔 커밋한다. 커밋 SHA 기반 불변 태그다.
+          image: 463470966956.dkr.ecr.ap-northeast-2.amazonaws.com/selectme-allthat-admin-api:dev-5f503b0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: allthat-api-cm
+            # init-private/allthat-api/secret.yaml 참고.
+            - secretRef:
+                name: allthat-api-secret
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          # 기동할 때 남은 마이그레이션을 적용한다. 그 구간을 startupProbe 로 덮는다.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3

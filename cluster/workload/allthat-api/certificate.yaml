@@ -1,0 +1,15 @@
+# 게이트웨이는 자기 네임스페이스의 시크릿만 읽으므로 nginx-gateway 에 둔다(certificate-selectme.yaml 과 같은 방식).
+# challenge 이름을 Cloudflare 존으로 위임해야 한다(가비아에 등록):
+#   _acme-challenge.dev-allthat-api.selectme.co.kr.  CNAME  allthat-dev-api.hyeonwoo.com.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: allthat-dev-api
+  namespace: nginx-gateway
+spec:
+  secretName: allthat-dev-api-tls
+  issuerRef:
+    name: letsencrypt-wildcard-issuer
+    kind: ClusterIssuer
+  dnsNames:
+    - dev-allthat-api.selectme.co.kr
