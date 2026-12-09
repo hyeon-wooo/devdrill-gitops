@@ -15,5 +15,7 @@ data:
   DB_PORT: "3306"
   DB_NAME: "allthat"
   DB_USER: "allthat"
+  # 클러스터 안 연결이라 TLS 없이 MySQL 8.4 기본 인증(caching_sha2_password)의 공개키 조회를 허용한다
+  DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
   SELECTME_API_URL: "http://selectme-api:3000"
   SCHEDULE_ENABLED: "true"
