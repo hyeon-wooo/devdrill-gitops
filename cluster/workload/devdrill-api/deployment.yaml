@@ -45,7 +45,7 @@ spec:
         - name: ghcr-auth
       containers:
         - name: devdrill-api
-          image: ghcr.io/hyeon-wooo/devdrill-api:sha-b0a0074
+          image: ghcr.io/hyeon-wooo/devdrill-api:sha-dd5159a
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
