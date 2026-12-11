@@ -32,7 +32,7 @@ metadata:
     tier: mysql
     env: dev
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: allthat
     tier: mysql
@@ -40,6 +40,7 @@ spec:
   ports:
     - port: 3306
       targetPort: 3306
+      nodePort: 30306
       protocol: TCP
 ---
 apiVersion: apps/v1
