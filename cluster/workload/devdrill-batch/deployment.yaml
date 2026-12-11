@@ -31,10 +31,10 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
       imagePullSecrets:
-        - name: harbor-auth
+        - name: ghcr-auth
       containers:
         - name: devdrill-batch
-          image: docker.hyeonwoo.com/devdrill/devdrill-batch:sha-db8678d
+          image: ghcr.io/hyeon-wooo/devdrill-batch:sha-3142b81
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
