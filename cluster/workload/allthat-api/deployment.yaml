@@ -21,6 +21,8 @@ spec:
       maxSurge: 1
   template:
     metadata:
+      annotations:
+        selectme.co.kr/config-rev: "selectme-api-on-internal-ops"
       labels:
         app: allthat
         tier: api
