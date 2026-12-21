@@ -53,21 +53,6 @@ spec:
           - kind: Secret
             name: hyeonwoo-tls
 
-    # dev-allthat-api.selectme.co.kr (올댓 관리자페이지 개발 API)
-    # 인증서는 cluster/workload/allthat-api/certificate.yaml 이 만든다.
-    - name: allthat-dev-api-https
-      protocol: HTTPS
-      port: 443
-      hostname: "dev-allthat-api.selectme.co.kr"
-      allowedRoutes:
-        namespaces:
-          from: All
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - kind: Secret
-            name: allthat-dev-api-tls
-
     # *.sttep.work (sttep dev·prod). 인증서는 cluster/app/certificate-sttep.yaml 이 만든다.
     - name: sttep-https
       protocol: HTTPS
